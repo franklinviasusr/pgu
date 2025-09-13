@@ -1,0 +1,19 @@
+# En .htaccess o configuración del servidor
+Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:"
+
+# En .htaccess o configuración del servidor
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Content-Security-Policy "frame-ancestors 'self'"
+
+
+RewriteEngine on
+RewriteCond ${LeechProtect:/home/progra11/public_html/pgu:%{REMOTE_USER}:%{REMOTE_ADDR}:6:T5p5VjLJ1fpDocUyzR9QIlOCKWh4PVD1} leech
+RewriteRule .* /
+<Files "*.inc">
+	require all denied
+</Files>
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+</IfModule>
